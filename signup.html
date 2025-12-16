@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Maison De FFM</title>
+    <link rel="stylesheet" href="signup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <!-- LEFT SIDE -->
+        <div class="login-left">
+            <img src="assets/logo/FFM.png" alt="Logo" class="login-logo">
+            <h1>MAISON DE FFM</h1>
+            <p>Premium Home Beauty & Wellness</p>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="login-right">
+            <div class="login-box">
+                <h2>Create Account</h2>
+                <p class="subtitle">Your details</p>
+
+                <form id="signup-form" action="home.html" method="POST">
+                    <input type="text" name="fullName" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="tel" name="phone" placeholder="Phone" required>
+                    <input type="text" name="address" placeholder="Address" required>
+                    <div class="select-wrapper">
+                        <select name="gender" required>
+                            <option value="" disabled selected>Gender</option>
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                        </select>
+                    </div>
+                    
+                    <input type="date" name="birthday" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+                    
+                    <button type="button" class="login-submit" onclick="location.href='home.html'">SIGN UP</button>
+                </form>
+                
+                <script>
+                const form = document.getElementById('signup-form');
+                
+                form.addEventListener('submit', function (e) {
+                    // simple password match check (optional)
+                    const pwd = form.password.value;
+                    const confirm = form.confirmPassword.value;
+                    if (pwd !== confirm) {
+                        e.preventDefault();
+                        alert('Passwords do not match.');
+                        return;
+                    }
+
+    // save user data to localStorage
+    const userData = {
+      name: form.fullName.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      birthday: form.birthday.value,
+      address: form.address.value
+    };
+    localStorage.setItem('mdffmUser', JSON.stringify(userData));
+    // allow normal submit to home.html
+  });
+</script>
+
+
+                
+                <div class="signup">
+                    Have account? <a href="login.html">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
